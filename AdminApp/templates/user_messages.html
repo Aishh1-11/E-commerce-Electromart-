@@ -1,0 +1,55 @@
+{% extends 'dashboard.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>user_messages</title>
+</head>
+<body>
+<div class="col-lg-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body table-hover">
+                    <h4 class="card-title">User message</h4>
+                    <p class="card-description"><code></code>
+                    </p>
+                    <div class="table-responsive">
+                      <table class="table table-bordered">
+                        <thead>
+                          <tr>
+                            <th> User Name </th>
+                            <th> Subject </th>
+                            <th> Message </th>
+                            <th> Email </th>
+                            <th> Phone </th>
+                              <th> Actions</th>
+                          </tr>
+                        </thead>
+
+                        <tbody>
+                        {% for i in message %}
+                          <tr>
+                              <td>{{i.Name}}</td>
+                              <td style="max-width: 250px; white-space: normal; word-wrap: break-word;">{{i.Subject}}</td>
+                              <td style="max-width: 250px; white-space: normal; word-wrap: break-word;">{{i.Message}}</td>
+                              <td>{{i.Email}}</td>
+                              <td>{{i.Phone}}</td>
+
+                              <td>
+
+                                  <a href="{% url 'delete_user_message' i.id %}" class="btn btn-outline-danger ">delete</a>
+                              </td>
+
+                          </tr>
+                        {% endfor %}
+
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+</body>
+</html>
+{% endblock %}

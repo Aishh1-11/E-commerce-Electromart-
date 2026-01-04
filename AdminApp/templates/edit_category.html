@@ -1,0 +1,47 @@
+{% extends 'dashboard.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="col-md-10 grid-margin stretch-card">
+              <form method="post" action="{% url 'update_category' category_data.id %}" enctype="multipart/form-data" class="w-100">
+                  {% csrf_token %}
+                    <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Edit category</h4>
+                    <p class="card-description"> Edit the details of category </p>
+                    <form class="forms-sample">
+
+                      <div class="form-group">
+                        <label for="category">Category Name </label>
+                        <input type="text" class="form-control" id="category" value="{{category_data.Category_name}}" name="category">
+                      </div>
+
+                          <div class="form-group">
+                        <label for="description">Description</label>
+                        <input type="text" class="form-control" id="description" value="{{category_data.Description}}" name="description">
+                      </div>
+
+                        <div class="form-group">
+                        <label for="image">Image</label>    <img src="{{ category_data.Image.url }}" width="100" height="100">
+                        <input type="file" class="form-control" id="image" name="image">
+
+                      </div>
+
+
+
+
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                      <button class="btn btn-dark">Cancel</button>
+                    </form>
+                  </div>
+                </div>
+              </form>
+              </div>
+</body>
+</html>
+{% endblock %}

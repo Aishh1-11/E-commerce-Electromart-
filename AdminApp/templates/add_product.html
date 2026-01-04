@@ -1,0 +1,89 @@
+{% extends 'dashboard.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="col-md-10 grid-margin stretch-card">
+              <form method="post" action="{% url 'save_product' %}" enctype="multipart/form-data" class="w-100">
+                  {% csrf_token %}
+                    <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Add Product</h4>
+                    <p class="card-description"> Add the categories </p>
+                    <form class="forms-sample">
+
+                      <div class="form-group">
+                        <label for="category">Category Name </label>
+<!--                        <input type="text" class="form-control" id="category" placeholder="Category" name="category">-->
+                          <select class="form-control" id="category" name="category">
+                               <option selected disabled>Select product category</option>
+                              {% for i in category %}
+
+                              <option>{{ i.Category_name}}</option>
+                              {% endfor %}
+                          </select>
+                      </div>
+
+                        <div class="form-group">
+                        <label for="product">Product Name </label>
+                        <input type="text" class="form-control" id="product" placeholder="Product" name="product">
+                      </div>
+
+                        <div class="form-group">
+                        <label for="price">Price </label>
+                        <input type="number" class="form-control" id="price" placeholder="Price" name="price">
+                      </div>
+
+                        <div class="form-group">
+                        <label for="brand">Brand </label>
+                        <input type="text" class="form-control" id="brand" placeholder="Brand" name="brand">
+                      </div>
+
+                          <div class="form-group">
+                        <label for="short-description">Short Description</label>
+                        <input type="text" class="form-control" id="short-description" placeholder="Short description"  name="short-description">
+
+
+                      </div>
+
+                          <div class="form-group">
+                        <label for="description">Detailed Description/Specifications</label>
+<!--                        <input type="text" class="form-control" id="description" placeholder="description"  name="description">-->
+
+                              <textarea class="form-control" id="description" placeholder="Detailed Description/Specifications"  name="detailed-description" rows="3"></textarea>
+                      </div>
+
+
+
+                        <div class="form-group">
+                        <label for="image1">Image1</label>
+                        <input type="file" class="form-control" id="image1" name="image1">
+                      </div>
+
+                        <div class="form-group">
+                        <label for="image2">Image2</label>
+                        <input type="file" class="form-control" id="image2" name="image2">
+                      </div>
+
+                        <div class="form-group">
+                        <label for="image3">Image3</label>
+                        <input type="file" class="form-control" id="image3" name="image3">
+                      </div>
+
+
+
+
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                      <button class="btn btn-dark">Cancel</button>
+                    </form>
+                  </div>
+                </div>
+              </form>
+              </div>
+</body>
+</html>
+{% endblock %}

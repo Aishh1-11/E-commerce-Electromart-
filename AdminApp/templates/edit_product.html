@@ -1,0 +1,93 @@
+{% extends 'dashboard.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="col-md-10 grid-margin stretch-card">
+              <form method="post" action="{% url 'update_product' product_data.id %}" enctype="multipart/form-data" class="w-100">
+                  {% csrf_token %}
+                    <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Edit Product</h4>
+                    <p class="card-description">  </p>
+                    <form class="forms-sample">
+
+                      <div class="form-group">
+                        <label for="category">Category Name </label>
+<!--                        <input type="text" class="form-control" id="category" placeholder="Category" name="category">-->
+                          <select class="form-control" id="category" name="category">
+
+                              {% for i in category %}
+
+                              <option value="{{i.Category_name}}" {% if product_data.CategoryName == i.Category_name %} selected {% endif %} >
+                                  {{ i.Category_name}}</option>
+                              {% endfor %}
+                          </select>
+                      </div>
+
+                        <div class="form-group">
+                        <label for="product">Product Name </label>
+                        <input type="text" class="form-control" id="product" value="{{product_data.Product_name}}" name="product">
+                      </div>
+
+                        <div class="form-group">
+                        <label for="price">Price </label>
+                        <input type="number" class="form-control" id="price" value="{{product_data.Price}}" name="price">
+                      </div>
+
+                        <div class="form-group">
+                        <label for="brand">Brand </label>
+                        <input type="text" class="form-control" id="brand" value="{{product_data.Brand}}" name="brand">
+                      </div>
+
+                          <div class="form-group">
+                        <label for="short-description">Short Description</label>
+                        <input type="text" class="form-control" id="short-description" value="{{product_data.Short_description}}"  name="short-description">
+
+
+                      </div>
+
+                          <div class="form-group">
+                        <label for="description">Detailed Description/Specifications</label>
+<!--                        <input type="text" class="form-control" id="description" placeholder="description"  name="description">-->
+
+                              <textarea class="form-control" id="description"   name="detailed-description" rows="15">{{product_data.Detailed_description}}</textarea>
+                      </div>
+
+
+
+                        <div class="form-group">
+                        <label for="image1">Image1</label>
+                            <img src="{{product_data.Image1.url}} "width=100 height=100>
+                        <input type="file" class="form-control" id="image1" name="image1">
+                      </div>
+
+                        <div class="form-group">
+                        <label for="image2">Image2</label>
+                             <img src="{{product_data.Image2.url}} "width=100 height=100>
+                        <input type="file" class="form-control" id="image2" name="image2">
+                      </div>
+
+                        <div class="form-group">
+                        <label for="image3">Image3</label>
+                             <img src="{{product_data.Image3.url}} " width=100 height=100>
+                        <input type="file" class="form-control" id="image3" name="image3">
+                      </div>
+
+
+
+
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                      <button class="btn btn-dark">Cancel</button>
+                    </form>
+                  </div>
+                </div>
+              </form>
+              </div>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'dashboard.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="col-md-10 grid-margin stretch-card">
+              <form method="post" action="{% url 'save_category' %}" enctype="multipart/form-data" class="w-100">
+                  {% csrf_token %}
+                    <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Add category</h4>
+                    <p class="card-description"> Add the categories </p>
+                    <form class="forms-sample">
+
+                      <div class="form-group">
+                        <label for="category">Category Name </label>
+                        <input type="text" class="form-control" id="category" placeholder="Category" name="category">
+                      </div>
+
+                          <div class="form-group">
+                        <label for="description">Description</label>
+                        <input type="text" class="form-control" id="description" placeholder="description"  name="description">
+                      </div>
+
+                        <div class="form-group">
+                        <label for="image">Image</label>
+                        <input type="file" class="form-control" id="image" name="image">
+                      </div>
+
+
+
+
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                      <button class="btn btn-dark">Cancel</button>
+                    </form>
+                  </div>
+                </div>
+              </form>
+              </div>
+</body>
+</html>
+{% endblock %}
